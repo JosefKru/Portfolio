@@ -1,8 +1,8 @@
 {
-  "page.about.greeting": "Hi! My name is Ivan, I'm a frontend developer from Moscow.",
-  "page.about.technical": "I work with <span>React, TypeScript, Redux Toolkit, RTK / TanStack Query</span>, and specialize in microfrontend architecture (<span>Webpack Module Federation</span>). I have experience developing high-load systems in product teams (<span>Sberbank</span>) and enterprise applications for major industrial clients (<span>EVRAZ, SIBUR</span>). I've worked with <span>Next.js, Node.js, Vite, Storybook, GSAP</span>, and set up <span>CI/CD (Jenkins)</span> and deployment (<span>Nginx</span>).",
-  "page.about.freetime": "I'm constantly learning new technologies: currently diving deeper into microfrontend architecture and 3D animation (<span>Three.js, shaders</span>). In my free time, I experiment with <span>AI and API integrations</span> — I've built several Telegram bots with <span>OpenAI API, Google Calendar</span>, and other services. I'm also into creative pursuits: I write music (been playing guitar for 15+ years), edit videos, draw, and do handicrafts — I love creating new things and experimenting.",
-  "page.about.goal": "I'm looking for opportunities to work on complex technical challenges where I can apply my experience with microfrontend architecture and contribute to building innovative products.",
+  "page.about.greeting": "Hi! I’m Ivan, a software engineer based in Moscow. I write music and love creating new things.",
+  "page.about.technical": "I’m drawn to anything that brings technology and creativity together. I like thinking through how to structure an app, experimenting with interfaces and getting the details right. Sometimes I’ll spend an entire evening on an animation that lasts half a second.",
+  "page.about.integrations": "I mostly work with <span>React, TypeScript, Next.js and Node.js</span>. I build microfrontends, automate tasks and integrate AI into apps. I’ve built lots of Telegram bots using the <span>OpenAI API, Google Calendar</span> and other services.",
+  "page.about.freetime": "I’ve been playing guitar for over 15 years. I also write music, edit videos, draw and make things by hand. Lately I’ve been getting into 3D graphics and learning about <span>Three.js and shaders</span>.",
 
   "page.sendMeMessage.button": "Send me a message",
 

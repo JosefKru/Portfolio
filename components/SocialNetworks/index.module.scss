@@ -1,16 +1,20 @@
 .list {
-  list-style-type: none;
-  &Item {
-    margin-bottom: 0.5em;
-    &:last-child {
-      margin-bottom: 0;
+  display: flex;
+  padding: 0;
+  margin: 0;
+  gap: clamp(2px, .7vw, 12px);
+  a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: #141d24;
+    border-radius: 50%;
+    transition: color .22s, background-color .22s;
+    &:hover, &:focus-visible {
+      color: #326e9d;
+      background: #e8f4f9;
     }
-  }
-
-  &Link {
-    transition: opacity 0.3s;
-    &:hover {
-      opacity: 0.6;
-    }
+    &:active { background: #73d0a2; color: black; }
   }
 }

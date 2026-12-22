@@ -1,19 +1,24 @@
-import LanguageSwitcher from '../LanguageSwitcher/LanguageSwitcher'
 import styles from './index.module.scss'
-import cl from 'classnames'
+import { FiArrowUpRight } from 'react-icons/fi'
 
-const Cover = ({ className, title, isEnglish, setIsEnglish }) => {
+export default function Cover({ isEnglish, onContact }) {
   return (
-    <div className={cl(className, styles.cover)}>
-      <div className={cl(className, styles.language)}>
-        <LanguageSwitcher setIsEnglish={setIsEnglish} isEnglish={isEnglish} />
-      </div>
-      <h1
-        className={styles.coverTitle}
-        dangerouslySetInnerHTML={{ __html: title }}
-      ></h1>
+    <div className={styles.cover}>
+      <h1>
+        <span className={styles.firstName}>{isEnglish ? 'Ivan' : 'Иван'}</span>{' '}
+        <span className={styles.lastName}>{isEnglish ? 'Alyakin' : 'Алякин'}</span>
+      </h1>
+      <p>
+        Software Engineer
+        <span className={styles.fields}>
+          <span>Frontend</span>
+          <span>Backend</span>
+          <span>AI Integration</span>
+        </span>
+      </p>
+      <button onClick={onContact}>
+        {isEnglish ? 'Get in touch' : 'Написать мне'} <FiArrowUpRight />
+      </button>
     </div>
   )
 }
-
-export default Cover

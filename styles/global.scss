@@ -1,5 +1,73 @@
 @import '~react-image-gallery/styles/scss/image-gallery.scss';
 
+html.ru-lang {
+  --language-offset: -0.12em;
+  --art-offset: -0.8%;
+}
+
+::view-transition-group(*) {
+  animation-duration: 490ms;
+  animation-timing-function: cubic-bezier(.22, .65, .3, 1);
+}
+
+::view-transition-group(first-name),
+::view-transition-group(last-name) {
+  font-size: min(10vw, 144px);
+}
+
+::view-transition-group(last-name) {
+  --line-delay: 60ms;
+}
+
+::view-transition-old(first-name),
+::view-transition-old(last-name) {
+  animation: language-out 210ms var(--line-delay, 0ms) ease-in-out both;
+}
+
+::view-transition-new(first-name),
+::view-transition-new(last-name) {
+  animation: language-in 360ms calc(70ms + var(--line-delay, 0ms)) cubic-bezier(.22, .65, .3, 1) both;
+}
+
+::view-transition-old(cover-art),
+::view-transition-old(language-switch) {
+  display: none;
+}
+
+::view-transition-new(cover-art) {
+  mix-blend-mode: normal;
+  animation: cover-drift 490ms ease-in-out both;
+}
+
+@keyframes cover-drift {
+  42% {
+    transform: translateX(var(--art-offset, 0.8%)) scale(.982);
+  }
+}
+
+::view-transition-new(language-switch) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@keyframes language-out {
+  from { filter: blur(0); }
+  to {
+    opacity: 0;
+    transform: translateX(var(--language-offset, 0.12em));
+    filter: blur(6px);
+  }
+}
+
+@keyframes language-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-1 * var(--language-offset, 0.12em)));
+    filter: blur(7px);
+  }
+  to { filter: blur(0); }
+}
+
 @font-face {
   font-family: 'Montserrat';
   font-weight: 100 900;

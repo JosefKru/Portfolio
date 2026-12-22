@@ -12,7 +12,7 @@ import ru from '../locales/ru.json'
 
 function Page404() {
   const router = useRouter()
-  const { isEnglish, isInitialized } = useContext(LanguageContext)
+  const { language, isEnglish, isInitialized } = useContext(LanguageContext)
   const messages = isEnglish ? en : ru
 
   const handleGoHome = () => {
@@ -24,7 +24,7 @@ function Page404() {
   }
 
   return (
-    <IntlProvider locale={isEnglish ? 'en' : 'ru'} messages={messages}>
+    <IntlProvider locale={language} messages={messages}>
       <div className={styles.container}>
         <Head>
           <title>404 - {isEnglish ? 'Page Not Found' : 'Страница не найдена'}</title>

@@ -20,15 +20,17 @@ export default async function data(req, res) {
 export async function loadData(start, end) {
   const query = `{
     "portfolioList": *[_type == "toys"] | order(date desc) [${start}...${end}] {
-      title, description, slug, "cover": imagesGallery[_type == "image"][0]
+      title, description, slug, "cover": imagesGallery[_type == "image"][0],
+      "bodyText": body.ru[].children[].text
     },
     "total": count(*[_type == "toys"])
   }`
   const { portfolioList, total } = await client.fetch(query)
 
   return {
-    portfolioList: portfolioList.map(({ cover, ...project }) => ({
+    portfolioList: portfolioList.map(({ cover, bodyText, ...project }) => ({
       ...project,
+      stack: bodyText?.join('').match(/(?:^|\n)\s*(?:основной )?стек(?: технологий)?\s*:\s*([^\n]+)/i)?.[1] || null,
       coverUrl: cover ? urlFor(cover).url() : null,
     })),
     total,

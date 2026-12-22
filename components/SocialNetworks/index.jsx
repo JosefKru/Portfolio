@@ -1,55 +1,23 @@
-import React from 'react'
+import { FiSend, FiGithub, FiCode, FiFileText } from 'react-icons/fi'
 import styles from './index.module.scss'
-import cl from 'classnames'
-import ScreenEgg from '../ScreenEgg'
-import { FaTelegram, FaGithub, FaPrint } from 'react-icons/fa'
-import { SiCodewars } from 'react-icons/si'
 
-const socialNetworks = [
-  {
-    id: 1,
-    href: 'https://t.me/josefk_ru',
-    icon: FaTelegram,
-  },
-  {
-    id: 2,
-    href: 'https://github.com/JosefKru',
-    icon: FaGithub,
-  },
-  {
-    id: 3,
-    href: 'https://www.codewars.com/users/JosefK',
-    icon: SiCodewars,
-  },
-  {
-    id: 4,
-    href: '/CV.pdf',
-    icon: FaPrint,
-  },
+const links = [
+  { label: 'Telegram', href: 'https://t.me/josefk_ru', Icon: FiSend },
+  { label: 'GitHub', href: 'https://github.com/JosefKru', Icon: FiGithub },
+  { label: 'Codewars', href: 'https://www.codewars.com/users/JosefK', Icon: FiCode },
+  { label: 'CV (PDF)', href: '/CV.pdf', Icon: FiFileText },
 ]
 
-const SocialNetworks = ({ className }) => {
+export default function SocialNetworks() {
   return (
-    <ScreenEgg type='left'>
-      <ul className={cl(className, styles.list)}>
-        {socialNetworks.map((sn) => (
-          <li key={sn.id} className={styles.listItem}>
-            <a
-              href={sn.href}
-              target={sn.href === '#' ? '' : '_blank'}
-              rel='noreferrer'
-              className={styles.listLink}
-            >
-              {React.createElement(sn.icon, {
-                color: 'black',
-                size: 50,
-              })}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </ScreenEgg>
+    <ul className={styles.list}>
+      {links.map(({ label, href, Icon }) => (
+        <li key={href}>
+          <a href={href} target="_blank" rel="noreferrer" aria-label={label} title={label}>
+            <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
   )
 }
-
-export default SocialNetworks

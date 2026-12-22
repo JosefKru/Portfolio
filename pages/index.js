@@ -1,13 +1,11 @@
+import HomeLayout from '../components/HomeLayout'
 import Head from 'next/head'
 import { useContext, useState } from 'react'
 import {
   Button,
-  SendMeMessage,
   Cover,
   Portfolio,
   PortfolioGrid,
-  Section,
-  SocialNetworks,
   Title,
   AboutMe,
   Contact,
@@ -20,11 +18,14 @@ import { LanguageContext } from '../contexts/LanguageContext'
 
 const LOAD_MORE_STEP = 2
 
+let savedPortfolio
+
 export default function Home({ initialPortfolio, total }) {
-  const [portfolio, setPortfolio] = useState(initialPortfolio)
-  const [loadedAmount, setLoadedAmount] = useState(LOAD_MORE_STEP)
+  const [previous] = useState(() => savedPortfolio)
+  const [portfolio, setPortfolio] = useState(previous?.items || initialPortfolio)
+  const [loadedAmount, setLoadedAmount] = useState(portfolio.length)
   const [isLoading, setIsLoading] = useState(false)
-  const { isEnglish, setIsEnglish } = useContext(LanguageContext)
+  const { language, isEnglish, changeLanguage } = useContext(LanguageContext)
 
   const showLoadButton = total > loadedAmount
 
@@ -45,55 +46,50 @@ export default function Home({ initialPortfolio, total }) {
 
   return (
     <div>
-      <IntlProvider locale='en' messages={isEnglish ? en : ru}>
+      <IntlProvider locale={language} messages={isEnglish ? en : ru}>
         <Head>
           <title>{isEnglish ? 'Alyakin Ivan' : 'Алякин Иван'}</title>
         </Head>
 
-        <Section>
-          <Cover
-            title={isEnglish ? 'Ivan<br /> Alyakin' : 'Иван<br /> Алякин'}
-            isEnglish={isEnglish}
-            setIsEnglish={setIsEnglish}
-          />
-          <SocialNetworks />
-          <SendMeMessage />
-        </Section>
-
-        <Section>
-          <Title>{isEnglish ? 'My portfolio' : 'Портфолио'}</Title>
-          <PortfolioGrid>
-            {portfolio.map((item) => (
-              <Portfolio
-                key={item?.slug?.current}
-                isEnglish={isEnglish}
-                {...item}
-              />
-            ))}
-          </PortfolioGrid>
-          {showLoadButton && (
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'center',
-              }}
-            >
-              <Button onClick={getMoreProjects} disabled={isLoading}>
-                {isEnglish ? 'Load more...' : 'Загрузить больше...'}
-              </Button>
-            </div>
-          )}
-        </Section>
-
-        <Section>
-          <Title>{isEnglish ? 'About me' : 'Обо мне'}</Title>
-          <AboutMe />
-        </Section>
-
-        <Section>
-          <Title color='red'>{isEnglish ? 'Contact me' : 'Напишите мне'}</Title>
-          <Contact isEnglish={isEnglish} />
-        </Section>
+        <HomeLayout {...{ isEnglish, changeLanguage }} initialOffset={previous?.offset}>
+          {go => [
+            <Cover key="home" isEnglish={isEnglish} onContact={() => go(3)} />,
+            <div key="portfolio">
+              <Title>{isEnglish ? 'My portfolio' : 'Портфолио'}</Title>
+              <PortfolioGrid>
+                {portfolio.map((item) => (
+                  <Portfolio
+                    key={item?.slug?.current}
+                    isEnglish={isEnglish}
+                    onOpen={event => {
+                      const section = event.currentTarget.closest('section')
+                      savedPortfolio = {
+                        items: portfolio,
+                        offset: section.parentElement.scrollTop - section.offsetTop,
+                      }
+                    }}
+                    {...item}
+                  />
+                ))}
+              </PortfolioGrid>
+              {showLoadButton && (
+                <div style={{ textAlign: 'center' }}>
+                  <Button onClick={getMoreProjects} disabled={isLoading}>
+                    {isEnglish ? 'Load more...' : 'Загрузить больше...'}
+                  </Button>
+                </div>
+              )}
+            </div>,
+            <div key='about'>
+              <Title>{isEnglish ? 'About me' : 'Обо мне'}</Title>
+              <AboutMe />
+            </div>,
+            <div key='contact'>
+              <Title>{isEnglish ? 'Contact me' : 'Напишите мне'}</Title>
+              <Contact isEnglish={isEnglish} />
+            </div>,
+          ]}
+        </HomeLayout>
       </IntlProvider>
     </div>
   )

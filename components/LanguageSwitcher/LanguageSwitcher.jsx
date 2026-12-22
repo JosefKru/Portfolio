@@ -1,6 +1,6 @@
 import styles from './LanguageSwitcher.module.scss'
 
-export default function LanguageSwitcher({ isEnglish, setIsEnglish }) {
+export default function LanguageSwitcher({ isEnglish, changeLanguage }) {
   return (
     <label className={styles.switchWrapper}>
       <input
@@ -8,7 +8,7 @@ export default function LanguageSwitcher({ isEnglish, setIsEnglish }) {
         role="switch"
         aria-label="English / Русский"
         checked={isEnglish}
-        onChange={event => setIsEnglish(event.target.checked)}
+        onChange={event => changeLanguage(event.target.checked ? 'en' : 'ru')}
       />
       <span>{isEnglish ? 'Eng' : 'Рус'}</span>
     </label>

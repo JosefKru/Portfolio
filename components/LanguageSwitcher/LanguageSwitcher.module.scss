@@ -6,7 +6,7 @@
   margin: 0 16px 0 -11px;
   font: 16px Arial, sans-serif;
 
-  span { opacity: .5; transition: opacity .3s; }
+  span { width: 2em; opacity: .5; transition: opacity .3s; }
   &:hover span, &:focus-within span { opacity: 1; }
 
   input {
@@ -18,6 +18,7 @@
     border-radius: 7px;
     background: rgba(91, 157, 209, .38);
     color: #5b9dd1;
+    transition: color .25s, background-color .25s;
 
     &::before {
       content: '';
@@ -35,5 +36,11 @@
       background: rgba(115, 208, 162, .5);
       &::before { transform: translate(17px, -3px); }
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switchWrapper {
+    span, input, input::before { transition: none; }
   }
 }

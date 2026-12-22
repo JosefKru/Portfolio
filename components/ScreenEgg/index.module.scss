@@ -11,12 +11,14 @@
   }
 
   &Right {
+    view-transition-name: message-panel;
     padding-left: 2rem;
     top: 10%;
     right: 0;
   }
 
   &Left {
+    view-transition-name: social-panel;
     padding-right: 2rem;
     bottom: 10%;
     left: 0;

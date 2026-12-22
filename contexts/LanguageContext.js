@@ -1,32 +1,43 @@
 import { createContext, useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 
 export const LanguageContext = createContext();
 
 export const LanguageContextProvider = ({ children }) => {
-  const [isEnglish, setIsEnglish] = useState(false);
+  const [language, setLanguage] = useState("ru");
+  const isEnglish = language === "en";
   const [isInitialized, setIsInitialized] = useState(false);
 
   useEffect(() => {
-    const savedLanguage = localStorage.getItem("language") || "ru";
-    setIsEnglish(savedLanguage === "en");
+    const savedLanguage = localStorage.getItem("language");
+    setLanguage(savedLanguage === "en" ? "en" : "ru");
     setIsInitialized(true);
   }, []);
 
   useEffect(() => {
     if (!isInitialized) return;
 
-    if (!isEnglish) {
-      document.documentElement.classList.add("ru-lang");
-      localStorage.setItem("language", "ru");
-    } else {
-      document.documentElement.classList.remove("ru-lang");
-      localStorage.setItem("language", "en");
+    const root = document.documentElement;
+    root.lang = language;
+    root.classList.toggle("ru-lang", language === "ru");
+    localStorage.setItem("language", language);
+  }, [language, isInitialized]);
+
+  const changeLanguage = (nextLanguage) => {
+    if (!document.startViewTransition ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setLanguage(nextLanguage);
+      return;
     }
-  }, [isEnglish, isInitialized]);
+
+    document.startViewTransition(() => {
+      flushSync(() => setLanguage(nextLanguage));
+    });
+  };
 
   return (
     <LanguageContext.Provider
-      value={{ isEnglish, setIsEnglish, isInitialized }}
+      value={{ language, isEnglish, changeLanguage, isInitialized }}
     >
       {children}
     </LanguageContext.Provider>

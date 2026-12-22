@@ -20,13 +20,13 @@ const AboutMe = ({ className }) => {
         </p>
         <p>
           <FormattedMessage
-            id='page.about.freetime'
+            id='page.about.integrations'
             values={{ span: (...chunks) => <span>{chunks}</span> }}
           />
         </p>
         <p>
           <FormattedMessage
-            id='page.about.goal'
+            id='page.about.freetime'
             values={{ span: (...chunks) => <span>{chunks}</span> }}
           />
         </p>
