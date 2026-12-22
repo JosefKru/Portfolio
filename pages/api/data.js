@@ -1,4 +1,4 @@
-import { client } from '../../lib/client'
+import { client, urlFor } from '../../lib/client'
 
 export default async function data(req, res) {
   const { start, end } = req.query
@@ -19,13 +19,18 @@ export default async function data(req, res) {
 
 export async function loadData(start, end) {
   const query = `{
-    "portfolioList": *[_type == "toys"] | order(date desc) [${start}...${end}] {_id, date, title, imagesGallery, description, slug},
+    "portfolioList": *[_type == "toys"] | order(date desc) [${start}...${end}] {
+      title, description, slug, "cover": imagesGallery[_type == "image"][0]
+    },
     "total": count(*[_type == "toys"])
   }`
   const { portfolioList, total } = await client.fetch(query)
 
   return {
-    portfolioList,
+    portfolioList: portfolioList.map(({ cover, ...project }) => ({
+      ...project,
+      coverUrl: cover ? urlFor(cover).url() : null,
+    })),
     total,
   }
 }

@@ -1,30 +1,16 @@
-import { FormControlLabel, Switch } from "@mui/material";
-import cl from "classnames";
-import { useState } from "react";
-import styles from "./LanguageSwitcher.module.scss";
+import styles from './LanguageSwitcher.module.scss'
 
-function LanguageSwitcher({ isEnglish, setIsEnglish }) {
-  const [isHovered, setIsHovered] = useState(false);
-
+export default function LanguageSwitcher({ isEnglish, setIsEnglish }) {
   return (
-    <div className={styles.switchWrapper}>
-      <FormControlLabel
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-        control={
-          <Switch
-            checked={isEnglish}
-            onChange={() => setIsEnglish(!isEnglish)}
-          />
-        }
-        label={
-          <span className={cl(styles.label, isHovered && styles.labelHovered)}>
-            {isEnglish ? 'Eng' : 'Рус'}
-          </span>
-        }
+    <label className={styles.switchWrapper}>
+      <input
+        type="checkbox"
+        role="switch"
+        aria-label="English / Русский"
+        checked={isEnglish}
+        onChange={event => setIsEnglish(event.target.checked)}
       />
-    </div>
-  );
+      <span>{isEnglish ? 'Eng' : 'Рус'}</span>
+    </label>
+  )
 }
-
-export default LanguageSwitcher;

@@ -1,28 +1,39 @@
-.label {
-  opacity: 0.5;
-  transition: opacity 0.3s ease;
-}
-
-.labelHovered {
-  opacity: 1;
-}
-
 .switchWrapper {
-  :global {
-    .MuiSwitch-switchBase {
-      color: #5b9dd1;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  height: 38px;
+  margin: 0 16px 0 -11px;
+  font: 16px Arial, sans-serif;
 
-      &.Mui-checked {
-        color: #73d0a2;
-      }
+  span { opacity: .5; transition: opacity .3s; }
+  &:hover span, &:focus-within span { opacity: 1; }
 
-      &.Mui-checked + .MuiSwitch-track {
-        background-color: #73d0a2;
-      }
+  input {
+    appearance: none;
+    cursor: inherit;
+    width: 34px;
+    height: 14px;
+    margin: 0 12px;
+    border-radius: 7px;
+    background: rgba(91, 157, 209, .38);
+    color: #5b9dd1;
+
+    &::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 1px 4px #0005;
+      transform: translate(-3px, -3px);
+      transition: transform .2s;
     }
-
-    .MuiSwitch-track {
-      background-color: #5b9dd1;
+    &:checked {
+      color: #73d0a2;
+      background: rgba(115, 208, 162, .5);
+      &::before { transform: translate(17px, -3px); }
     }
   }
 }

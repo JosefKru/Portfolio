@@ -1,5 +1,4 @@
 import { createRef, useState } from 'react'
-import emailjs from '@emailjs/browser'
 import styles from './index.module.scss'
 import { useForm } from 'react-hook-form'
 import toast, { Toaster } from 'react-hot-toast'
@@ -55,7 +54,8 @@ const Contact = ({ isEnglish }) => {
     }
   }
 
-  const sendEmail = () => {
+  const sendEmail = async () => {
+    const { default: emailjs } = await import('@emailjs/browser')
     return emailjs.sendForm(
       process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID,
       process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID,

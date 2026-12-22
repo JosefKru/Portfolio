@@ -46,3 +46,31 @@
     }
   }
 }
+
+@media (min-width: 801px) {
+  .screenEggLeft {
+    --hidden: calc(-100% + 1.9rem);
+    --peek: calc(-100% + 4rem);
+    --delay: 5s;
+  }
+  .screenEggRight {
+    --hidden: calc(100% - 1.9rem);
+    --peek: calc(100% - 4rem);
+    --delay: 15s;
+  }
+  .screenEgg {
+    transform: translateX(var(--hidden));
+    transition: transform .3s ease-out;
+    &:hover, &:focus-within { transform: translateX(0); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pulse:not(:hover):not(:focus-within) {
+      animation: peek 20s ease-in-out var(--delay) infinite;
+    }
+  }
+}
+
+@keyframes peek {
+  0%, 4%, 8%, 100% { transform: translateX(var(--hidden)); }
+  2%, 6% { transform: translateX(var(--peek)); }
+}

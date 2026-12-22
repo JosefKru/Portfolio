@@ -1,6 +1,5 @@
 import cl from "classnames";
 import Link from "next/link";
-import { urlFor } from "../../lib/client";
 import SkeletonImage from "../SkeletonImage";
 import Title from "../Title";
 import styles from "./index.module.scss";
@@ -8,13 +7,11 @@ import styles from "./index.module.scss";
 const Portfolio = ({
   className,
   title,
-  imagesGallery,
+  coverUrl,
   description,
   slug,
   isEnglish,
 }) => {
-  const firstImage = imagesGallery?.find((item) => item._type === "image");
-
   return (
     <Link
       href={`/project/${encodeURIComponent(slug?.current)}`}
@@ -26,8 +23,8 @@ const Portfolio = ({
         </Title>
         <div className={styles.projectContent}>
           <div className={styles.projectImage}>
-            {firstImage && <SkeletonImage
-              src={urlFor(firstImage).url()}
+            {coverUrl && <SkeletonImage
+              src={coverUrl}
               layout="fill"
               objectFit="contain"
               alt={isEnglish ? title.en : title.ru}
