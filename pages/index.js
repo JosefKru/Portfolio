@@ -24,7 +24,7 @@ export default function Home({ initialPortfolio, total }) {
   const [portfolio, setPortfolio] = useState(initialPortfolio)
   const [loadedAmount, setLoadedAmount] = useState(LOAD_MORE_STEP)
   const [isLoading, setIsLoading] = useState(false)
-  const { isEnglish, setIsEnglish, isInitialized } = useContext(LanguageContext)
+  const { isEnglish, setIsEnglish } = useContext(LanguageContext)
 
   const showLoadButton = total > loadedAmount
 
@@ -41,10 +41,6 @@ export default function Home({ initialPortfolio, total }) {
       console.log(error)
       setIsLoading(false)
     }
-  }
-
-  if (!isInitialized) {
-    return null
   }
 
   return (
@@ -103,10 +99,11 @@ export default function Home({ initialPortfolio, total }) {
   )
 }
 
-export const getServerSideProps = async () => {
+export const getStaticProps = async () => {
   const { portfolioList, total } = await loadData(0, LOAD_MORE_STEP)
 
   return {
+    revalidate: 60,
     props: {
       initialPortfolio: portfolioList,
       total,

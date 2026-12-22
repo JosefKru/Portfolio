@@ -38,7 +38,7 @@
   }
 
   &Avatar {
-    background: url('/avatar.png') no-repeat top right;
+    background: url('/avatar.webp') no-repeat top right;
     background-size: contain;
     width: 500px;
     height: 500px;
@@ -50,7 +50,7 @@
     flex-direction: column-reverse;
 
     &Avatar {
-      background: url('/avatar.png') no-repeat top left;
+      background: url('/avatar.webp') no-repeat top left;
       background-size: contain;
       width: 300px;
       height: 300px;
