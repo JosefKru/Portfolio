@@ -18,8 +18,9 @@ export default async function data(req, res) {
 }
 
 export async function loadData(start, end) {
+  const range = end == null ? "" : `[${start}...${end}]`
   const query = `{
-    "portfolioList": *[_type == "toys"] | order(date desc) [${start}...${end}] {
+    "portfolioList": *[_type == "toys"] | order(date desc) ${range} {
       title, description, slug, "cover": imagesGallery[_type == "image"][0],
       "bodyText": body.ru[].children[].text
     },

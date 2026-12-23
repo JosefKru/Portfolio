@@ -1,12 +1,90 @@
-.portfolioGrid {
+.carousel {
+  height: 100%;
+  min-height: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-  margin-bottom: 3rem;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(10px, 2.4dvh, 32px);
+  touch-action: pan-y pinch-zoom;
 }
-
-@media only screen and (max-width: 1000px) {
-  .portfolioGrid {
-    grid-template-columns: 1fr;
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  .carousel & h2 { margin: 0; font-size: clamp(32px, min(5vw, 7dvh), 68px); }
+}
+.controls {
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  span { text-align: center; min-width: 76px; }
+  button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    background: #edf5fa;
+    color: #326e9d;
+    cursor: pointer;
+    font-size: 22px;
+    transition: background .2s, color .2s;
+    &:last-child { background: #73d0a2; color: black; }
+    &:hover { background: #4b86b4; color: white; }
   }
+}
+.window {
+  position: relative;
+  overflow: clip;
+}
+.cards {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  gap: clamp(20px, 3vw, 52px);
+  grid-template-columns: repeat(var(--size), minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  > a:only-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(100% / var(--size));
+  }
+  @supports (grid-template-rows: subgrid) {
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    row-gap: 0;
+    > a {
+      grid-row: 1 / -1;
+      grid-template-rows: subgrid;
+      h3 { align-self: start; }
+    }
+  }
+}
+.progress {
+  width: min(220px, 55%);
+  justify-self: center;
+  background: #dcebf5;
+  border-radius: 4px;
+  span {
+    display: block;
+    height: 5px;
+    border-radius: inherit;
+    background: #4b86b4;
+    transition: transform .42s ease;
+  }
+}
+@media (max-width: 550px) {
+  .carousel .heading h2 { font-size: 6.1vw; }
+  .controls { font-size: 12px; span { min-width: 54px; } }
+}
+@media (max-width: 370px) {
+  .controls button { width: 36px; }
+}
+@media (max-height: 500px) {
+  .carousel { gap: 5px; }
+  .carousel .heading h2 { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .progress span { transition: none; }
 }

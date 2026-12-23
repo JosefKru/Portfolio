@@ -173,11 +173,20 @@ function Viewer({ items, title, english }) {
               key={i}
               ref={i === index ? thumb : null}
               aria-current={i === index}
-              aria-label={label("Slide ", "Слайд ") + (i + 1)}
+                aria-label={(item._type === "file" ? label("Video ", "Видео ") : label("Slide ", "Слайд ")) + (i + 1)}
               onClick={() => select(i)}
             >
               {item._type === "file" ? (
-                <FiPlay />
+                  <span className={styles.videoThumb} aria-hidden="true">
+                    <video
+                      src={item.asset.url + "#t=0.5"}
+                      muted
+                      playsInline
+                      preload="metadata"
+                      tabIndex={-1}
+                    />
+                    <FiPlay fill="currentColor" />
+                  </span>
               ) : (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
